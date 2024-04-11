@@ -6,6 +6,9 @@ const defaultState = {
     title: 'NATO',
 };
 
-export const store = writable(state || defaultState);
+// fancy contraption to make JS store understand async (probably useless?)
+export const store = (() => {
+    return writable(state || defaultState)
+})();
 
 store.subscribe((value) => localStorage.setItem(STORE_KEY, JSON.stringify(value)));
