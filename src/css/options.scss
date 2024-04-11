@@ -1,0 +1,37 @@
+@import 'colors';
+@import 'fonts';
+
+.options {
+  input {
+    border-radius: 10px;
+    border: 1px solid $gray;
+    font-family: 'Muli', Helvetica, serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin: 10px;
+    padding: 5px;
+    text-align: center;
+    width: 250px;
+  }
+
+  ol {
+    font-size: 1rem;
+    margin: auto;
+    padding-left: 116px;
+    width: 400px;
+
+    li {
+      div {
+        align-items: center;
+        display: flex;
+        justify-content: flex-start;
+
+        > span.prefix,
+        > span.suffix {
+          font-size: 2rem;
+          width: 40px;
+        }
+      }
+    }
+  }
+}

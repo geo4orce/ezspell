@@ -1,0 +1,48 @@
+@import 'colors';
+@import 'fonts';
+@import 'main';
+@import 'options';
+
+body {
+  background: $smoke;
+  font-family: 'Muli', Helvetica, serif;
+  font-size: 2rem;
+  margin: 20px 0;
+  min-height: 300px;
+  padding: 0;
+  text-align: center;
+}
+
+h1 {
+  color: $tint;
+  margin: 0;
+
+  &::first-letter {
+    text-transform: capitalize;
+  }
+}
+
+.output {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+button {
+  background: transparent;
+  border-radius: 10px;
+  border: 1px solid $red;
+  bottom: 7px;
+  color: $red;
+  font-size: 3rem;
+  left: 10px;
+  line-height: 50px;
+  padding: 0 10px;
+  position: relative;
+
+  &:hover {
+    background-color: $red;
+    color: $white;
+    cursor: pointer;
+  }
+}

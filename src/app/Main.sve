@@ -1,0 +1,51 @@
+<script>
+    // chrome-extension://jkmabaaopamkmjbdgeibbpllhoenaaff/popup.html?q=geo%20and%20tati%20is%20875
+
+    import map from 'js/map';
+    import {store} from 'js/store';
+    import trim from 'lodash/trim';
+    import {createEventDispatcher} from 'svelte';
+
+    const dispatch = createEventDispatcher();
+    const urlQuery = decodeURIComponent(document.location.search.substring(3)); // skip the leading "?q="
+    let query = urlQuery || $store.query || '';
+
+    // @TODO: unit tests
+    $: validQuery = trim(query)
+        .replace(/\s+/g, ' ') // remove redundant spaces
+        .toUpperCase()
+        .split(' '); // split into words
+
+    const updateQuery = function () {
+        console.log('updating query', this.name, this.value);
+        $store[this.name] = this.value;
+    };
+</script>
+
+<div class="main">
+    <h1>
+        {$store.title} Phonetic Alphabet
+        <button on:click={() => dispatch('toggleOptions')}>
+            &#x2699;
+        </button>
+    </h1>
+
+    <input
+        name="query"
+        bind:value={query}
+        on:change={updateQuery}
+    />
+    <div class="output">
+        {#each validQuery as word}
+            <ul>
+                {#each word as letter}
+                    <li>
+                        <span>
+                            {$store[letter] || map[letter] || letter}
+                        </span>
+                    </li>
+                {/each}
+            </ul>
+        {/each}
+    </div>
+</div>

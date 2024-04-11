@@ -1,7 +1,4 @@
-import App from './App.sve';
+import App from 'app/App';
 import mount from 'svelte-mounter';
 
-console.debug('1 - js/main.js is here');
-
-// init app (svelte)
 mount(App, 'app');
