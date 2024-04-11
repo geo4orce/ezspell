@@ -30,6 +30,7 @@
                     </span>
                     <input
                         name={letter}
+                        on:blur={updateLetter}
                         on:change={updateLetter}
                         value={$store[letter] || letters[letter]}
                     />

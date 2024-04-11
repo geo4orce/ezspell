@@ -31,8 +31,9 @@
     </h1>
 
     <input
-        name="query"
         bind:value={query}
+        name="query"
+        on:blur={updateQuery}
         on:change={updateQuery}
     />
     <div class="output">
