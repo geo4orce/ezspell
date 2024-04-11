@@ -1,0 +1,81 @@
+{
+  "name": "alphabet",
+  "version": "0.1.0",
+  "description": "NATO Phonetic Alphabet",
+  "author": "Geo",
+  "main": "index.js",
+  "engines": {
+    "node": "20.11"
+  },
+  "scripts": {
+    "_clean": "rm -rf dist/*; rm -rf tmp/*",
+    "_dev_watch": "concurrently -p \"[{name}]\" -n \"WBPK,NODE\" -c \"bgBlue.bold,bgGreen.bold\" \"webpack --watch\" \"npm run _server_watch\"",
+    "_node": "NODE_NEEDED=`cat .node-version`; NODE_CURRENT=`node -v`; if [[ $NODE_CURRENT == $NODE_NEEDED* ]] ; then echo 'Node OK'; else echo \"ERROR: need Node ${NODE_NEEDED}, found ${NODE_CURRENT}. Did you forget to run 'nvs use'?\"; exit 1; fi",
+    "_npm:del": "rm -rf node_modules",
+    "_npm:idev": "npm prune && npm install",
+    "_npm:iprod": "npm prune --production && npm install --production",
+    "_sanity": "echo \"Node: `node -v`\"; echo \"Npm: `npm -v`\"; echo \"Webpack: `webpack -v`\"",
+    "_server": "node server.js",
+    "_server:stage": "NODE_ENV=stage node server.js",
+    "_server_watch": "nodemon server.js",
+    "_wp": "webpack",
+    "_wp:stage": "NODE_ENV=stage webpack",
+    "dev": "npm run _sanity && npm run _node && npm run _clean && npm run _dev_watch",
+    "hk:local": "heroku local",
+    "hk:open": "heroku open",
+    "hk:push": "git push heroku master",
+    "hk:ssh": "heroku ps:exec",
+    "hk:start": "heroku ps:scale web=1",
+    "hk:status": "heroku ps",
+    "hk:stop": "heroku ps:scale web=0",
+    "hk:tail": "heroku logs --tail",
+    "stage": "npm run _sanity && npm run _node && npm run _npm:del && npm run _npm:iprod && npm run _clean && npm run _wp:stage && npm run _server:stage",
+    "start": "npm run _sanity && npm run _wp && npm run _server",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "nodemonConfig": {
+    "verbose": false,
+    "watch": [
+      "server.js",
+      "server/*",
+      ".env"
+    ]
+  },
+  "dependencies": {
+    "concurrently": "^7",
+    "css-loader": "^6",
+    "dart-sass": "^1.25.0",
+    "dotenv": "^16",
+    "express": "^4",
+    "file-loader": "^6.2.0",
+    "generate-json-webpack-plugin": "^2.0.0",
+    "html-webpack-plugin": "^5",
+    "jest": "^27",
+    "jquery": "^3",
+    "lodash": "^4.17.21",
+    "nock": "^13.5.4",
+    "node-fetch": "^3",
+    "node-sass": "^7",
+    "nodemon": "^2",
+    "postcss": "^8",
+    "sass": "^1.72.0",
+    "sass-loader": "^12",
+    "style-loader": "^3",
+    "svelte": "^4.2.12",
+    "svelte-loader": "^3.2.0",
+    "svelte-mounter": "^2.0.0",
+    "vite": "^4.4.11",
+    "webpack": "^5",
+    "webpack-cli": "^4"
+  },
+  "repository": "local",
+  "jest": {
+    "setupFilesAfterEnv": [
+      "./jest.setup.js"
+    ],
+    "verbose": true
+  },
+  "private": true,
+  "license": ""
+}
