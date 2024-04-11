@@ -15,7 +15,7 @@
     "_npm:idev": "npm prune && npm install",
     "_npm:iprod": "npm prune --production && npm install --production",
     "_sanity": "echo \"Node: `node -v`\"; echo \"Npm: `npm -v`\"; echo \"Webpack: `webpack -v`\"",
-    "_server": "node server.js",
+    "_server": "NODE_DEBUG=* node server.js",
     "_server:stage": "NODE_ENV=stage node server.js",
     "_server_watch": "nodemon server.js",
     "_wp": "webpack",
