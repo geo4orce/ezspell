@@ -1,6 +1,17 @@
 @import 'colors';
 @import 'fonts';
 
+// breakpoints
+$screen-lg: 1024px;
+.desktop {
+  //background: beige;
+  @media ('max-width: #{$screen-lg}') {
+    //background: pink;
+    display: none;
+  }
+}
+
+
 .options {
   input {
     border-radius: 10px;
@@ -15,9 +26,13 @@
   }
 
   ol {
+    padding-left: 116px;
+    @media ('max-width: #{$screen-lg}') {
+      padding-left: initial;
+    }
+
     font-size: 1rem;
     margin: auto;
-    padding-left: 116px;
     width: 400px;
 
     li {

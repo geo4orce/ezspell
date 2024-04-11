@@ -24,7 +24,10 @@
 
 <div class="main">
     <h1>
-        {$store.title} Phonetic Alphabet
+        {$store.title}
+        <span class="desktop">
+            Phonetic Alphabet
+        </span>
         <button on:click={() => dispatch('toggleOptions')}>
             &#x2699;
         </button>

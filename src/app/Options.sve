@@ -25,7 +25,10 @@
 
 <div class="options">
     <h1>
-        <span>{$store.title}</span> Alphabet Settings
+        <span>{$store.title}</span>
+        <span class="desktop">
+            Alphabet Settings
+        </span>
         <button on:click={() => dispatch('toggleOptions')}>
             &#x21E6;
         </button>
