@@ -23,7 +23,7 @@
     "dev": "npm run _sanity && npm run _node && npm run _clean && npm run _dev_watch",
     "hk:local": "heroku local",
     "hk:open": "heroku open",
-    "hk:push": "git push heroku master",
+    "hk:push": "git push heroku main",
     "hk:ssh": "heroku ps:exec",
     "hk:start": "heroku ps:scale web=1",
     "hk:status": "heroku ps",
