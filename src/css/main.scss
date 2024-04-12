@@ -20,12 +20,10 @@
     width: 220px;
 
     li {
-      > span {
-        color: $gray;
-        font-size: 3rem;
-      }
+      color: $gray;
+      font-size: 3rem;
 
-      &::first-letter {
+      > span {
         color: $red;
         font-weight: bold;
         text-transform: capitalize;

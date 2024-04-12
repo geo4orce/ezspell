@@ -16,6 +16,10 @@
         .toUpperCase()
         .split(' '); // split into words
 
+    $: fullWord = (letter) => $store[letter] || map[letter] || letter;
+    $: firstLetter = (letter) => fullWord(letter)[0];
+    $: otherLetters = (letter) => fullWord(letter).substring(1);
+
     const updateQuery = function () {
         //console.debug('updating query', this.name, this.value);
         $store[this.name] = this.value;
@@ -44,9 +48,7 @@
             <ul>
                 {#each word as letter}
                     <li>
-                        <span>
-                            {$store[letter] || map[letter] || letter}
-                        </span>
+                        <span>{firstLetter(letter)}</span>{otherLetters(letter)}
                     </li>
                 {/each}
             </ul>
