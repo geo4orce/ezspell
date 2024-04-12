@@ -17,7 +17,7 @@
         .split(' '); // split into words
 
     const updateQuery = function () {
-        console.log('updating query', this.name, this.value);
+        //console.debug('updating query', this.name, this.value);
         $store[this.name] = this.value;
     };
 </script>

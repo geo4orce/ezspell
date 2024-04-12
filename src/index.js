@@ -12,11 +12,7 @@ const mountr = (Cmp, mount) => {
         return;
     }
     const name = Cmp?.name;
-    if (!name) {
-        console.warn('Svelte-Mounter :: Bad component:', Cmp);
-        //return;
-    }
-    console.debug(`Svelte-Mounter :: mounting '${name}' to '#${mount}'`);
+    //console.debug(`Svelte-Mounter :: mounting '${name}' to '#${mount}'`);
     document.addEventListener('DOMContentLoaded', () => {
         const target = document.getElementById(mount);
         if (!target) {
