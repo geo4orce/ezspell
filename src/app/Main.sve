@@ -55,3 +55,6 @@
         {/each}
     </div>
 </div>
+<footer>
+    &copy; { new Date().getFullYear() } Web-Opt, LLC. All Rights Reserved.
+</footer>
