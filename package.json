@@ -1,11 +1,11 @@
 {
-  "name": "alphabet",
+  "name": "ezspell",
   "version": "0.1.0",
   "description": "NATO Phonetic Alphabet",
   "author": "Geo",
   "main": "index.js",
   "engines": {
-    "node": "20.11"
+    "node": "22"
   },
   "scripts": {
     "_clean": "rm -rf dist/*; rm -rf tmp/*",
@@ -21,14 +21,6 @@
     "_wp": "webpack",
     "_wp:stage": "NODE_ENV=stage webpack",
     "dev": "npm run _sanity && npm run _node && npm run _clean && npm run _dev_watch",
-    "hk:local": "heroku local",
-    "hk:open": "heroku open",
-    "hk:push": "git push heroku main",
-    "hk:ssh": "heroku ps:exec",
-    "hk:start": "heroku ps:scale web=1",
-    "hk:status": "heroku ps",
-    "hk:stop": "heroku ps:scale web=0",
-    "hk:tail": "heroku logs --tail",
     "stage": "npm run _sanity && npm run _node && npm run _npm:del && npm run _npm:iprod && npm run _clean && npm run _wp:stage && npm run _server:stage",
     "start": "npm run _sanity && npm run _wp && npm run _server",
     "test": "jest",
@@ -69,7 +61,7 @@
     "webpack": "^5",
     "webpack-cli": "^4"
   },
-  "repository": "local",
+  "repository": "git@bitbucket.org:Geo4orce/ezspell.git",
   "jest": {
     "setupFilesAfterEnv": [
       "./jest.setup.js"
