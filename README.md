@@ -1,16 +1,14 @@
-# NATO Phonetic Alphabet
+# EZSpell
 
-### Installation
+NATO Phonetic Alphabet spelling app — [ezspell.com](https://www.ezspell.com/)
 
-* `nvs use` - [nvs](https://github.com/jasongin/nvs)
-* `npm i`
+Svelte + Webpack + jQuery + SCSS
 
-## Development
-
-Create a local file `.env`:
-```
-NODE_ENV="local"
-PORT="3000"
+## Local Dev
+```bash
+npm install
+npm run dev
+# http://localhost:3000/
 ```
 
-* `npm run dev`
+Requires a `.env` file (see `.env.example`).
