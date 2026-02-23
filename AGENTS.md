@@ -2,7 +2,7 @@
 
 > Shared infrastructure details: see [web-opt.com AGENTS.md](https://bitbucket.org/Geo4orce/web-opt.com/src/master/AGENTS.md)
 
-- **Domain**: https://www.ezspell.com/
+- **Domain**: https://ezspell.com/
 - **Tech Stack**: Svelte + Webpack + jQuery + SCSS
 - **Server Path**: `/var/www/ezspell`
 

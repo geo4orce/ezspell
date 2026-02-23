@@ -1,6 +1,6 @@
 # EZSpell
 
-NATO Phonetic Alphabet spelling app — [ezspell.com](https://www.ezspell.com/)
+NATO Phonetic Alphabet spelling app — [ezspell.com](https://ezspell.com/)
 
 Svelte + Webpack + jQuery + SCSS
 
