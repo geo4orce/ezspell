@@ -8,7 +8,7 @@
 ## Server Access
 - **Server**: web-opt.com (SSH: geo@web-opt.com)
 - **SSH Key**: bitbucket4_ed25519 (geo@web-opt.com server)
-- **Node.js**: v22 LTS
+- **Node.js**: v24 LTS
 - **Web Server**: Nginx (static dist/ serving, no PM2 needed)
 
 ## Deployment Commands

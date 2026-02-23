@@ -5,12 +5,11 @@
   "author": "Geo",
   "main": "index.js",
   "engines": {
-    "node": "22"
+    "node": "24"
   },
   "scripts": {
     "_clean": "rm -rf dist/*; rm -rf tmp/*",
     "_dev_watch": "concurrently -p \"[{name}]\" -n \"WBPK,NODE\" -c \"bgBlue.bold,bgGreen.bold\" \"webpack --watch\" \"npm run _server_watch\"",
-    "_node": "NODE_NEEDED=`cat .node-version`; NODE_CURRENT=`node -v`; if [[ $NODE_CURRENT == $NODE_NEEDED* ]] ; then echo 'Node OK'; else echo \"ERROR: need Node ${NODE_NEEDED}, found ${NODE_CURRENT}. Did you forget to run 'nvs use'?\"; exit 1; fi",
     "_npm:del": "rm -rf node_modules",
     "_npm:idev": "npm prune && npm install",
     "_npm:iprod": "npm prune --production && npm install --production",
@@ -21,8 +20,8 @@
     "_build": "webpack",
     "_build:stage": "NODE_ENV=stage webpack",
     "build": "npm run _clean && npm run _build",
-    "dev": "npm run _info && npm run _node && npm run _clean && npm run _dev_watch",
-    "stage": "npm run _info && npm run _node && npm run _npm:del && npm run _npm:iprod && npm run _clean && npm run _build:stage && npm run _server:stage",
+    "dev": "npm run _info && npm run _clean && npm run _dev_watch",
+    "stage": "npm run _info && npm run _npm:del && npm run _npm:iprod && npm run _clean && npm run _build:stage && npm run _server:stage",
     "start": "npm run _info && npm run _build && npm run _server",
     "test": "jest",
     "test:watch": "jest --watch"
