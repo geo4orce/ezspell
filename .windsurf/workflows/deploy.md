@@ -14,7 +14,7 @@ Full pipeline with fail-fast — abort and report on any failure.
 
 4. Push: `git push origin main`
 
-5. SSH deploy: `ssh geo@web-opt.com "export NVM_DIR=~/.nvm && source ~/.nvm/nvm.sh && cd /var/www/ezspell && git pull origin main && npm install && npm run build"`
+5. SSH deploy: `ssh geo@web-opt.com "export NVM_DIR=~/.nvm && source ~/.nvm/nvm.sh && cd /var/www/ezspell && git pull origin main && npm ci && npm run build"`
 
 // turbo
 6. Verify: `ssh geo@web-opt.com "curl -s -o /dev/null -w '%{http_code}' https://ezspell.com/"`
