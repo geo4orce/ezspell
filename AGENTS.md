@@ -8,11 +8,9 @@
 
 ## Deploy
 ```bash
-ssh geo@web-opt.com
-cd /var/www/ezspell
-git pull origin main
-npm install
 npm run build
+rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell/releases/<version>/
+ssh deploy@web-opt.com "ezspell <version>"
 ```
 
 ## Local Dev

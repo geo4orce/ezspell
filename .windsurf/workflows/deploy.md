@@ -24,7 +24,7 @@ Full pipeline with fail-fast — abort and report on any failure.
 
 8. Rsync dist/ to server: `rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell/releases/$VERSION/`
 
-9. Switch release: `ssh deploy@web-opt.com "ezspell $VERSION"`
+9. Switch release: `ssh deploy@web-opt.com "deploy-switch ezspell $VERSION"`
 
 // turbo
 10. Verify: `ssh geo@web-opt.com "curl -s -o /dev/null -w '%{http_code}' https://ezspell.com/"`

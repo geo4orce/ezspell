@@ -1,6 +1,6 @@
 {
   "name": "ezspell",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "NATO Phonetic Alphabet",
   "author": "Geo",
   "main": "index.js",
@@ -19,7 +19,7 @@
     "_server_watch": "nodemon server.js",
     "_build": "webpack",
     "_build:stage": "NODE_ENV=stage webpack",
-    "build": "npm run _clean && NODE_ENV=production npm run _build",
+    "build": "npm run _clean && NODE_ENV=production npm run _build && cp -r static/* dist/",
     "dev": "npm run _info && npm run _clean && npm run _dev_watch",
     "stage": "npm run _info && npm run _npm:del && npm run _npm:iprod && npm run _clean && npm run _build:stage && npm run _server:stage",
     "start": "npm run _info && npm run _build && npm run _server",
