@@ -4,13 +4,13 @@
 
 - **Domain**: https://ezspell.com/
 - **Tech Stack**: Svelte + Webpack + jQuery + SCSS
-- **Server Path**: `/var/www/ezspell`
+- **Server Path**: `/var/www/ezspell.com`
 
 ## Deploy
 ```bash
 npm run build
-rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell/releases/<version>/
-ssh deploy@web-opt.com "ezspell <version>"
+rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell.com/releases/<version>/
+ssh deploy@web-opt.com "ezspell.com <version>"
 ```
 
 ## Local Dev

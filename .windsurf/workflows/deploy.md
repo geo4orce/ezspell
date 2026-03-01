@@ -22,9 +22,9 @@ Full pipeline with fail-fast — abort and report on any failure.
 
 7. Read version from package.json and store in a variable, e.g. `$VERSION = node -e "console.log(require('./package.json').version)"`
 
-8. Rsync dist/ to server: `rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell/releases/$VERSION/`
+8. Rsync dist/ to server: `rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell.com/releases/$VERSION/`
 
-9. Switch release: `ssh deploy@web-opt.com "deploy-switch ezspell $VERSION"`
+9. Switch release: `ssh deploy@web-opt.com "deploy-switch ezspell.com $VERSION"`
 
 // turbo
 10. Verify: `ssh geo@web-opt.com "curl -s -o /dev/null -w '%{http_code}' https://ezspell.com/"`
