@@ -1,5 +1,5 @@
 ---
-description: Deploy EZSpell to production (commit, push, build on server)
+description: Deploy EZSpell to production (build locally, rsync, switch release)
 ---
 
 Full pipeline with fail-fast — abort and report on any failure.
@@ -10,11 +10,21 @@ Full pipeline with fail-fast — abort and report on any failure.
 // turbo
 2. Build: `npm run build`
 
-3. If there are uncommitted changes, stage all and commit with a descriptive message. If clean, skip to step 4.
-
-4. Push: `git push origin main`
-
-5. SSH deploy: `ssh geo@web-opt.com "export NVM_DIR=~/.nvm && source ~/.nvm/nvm.sh && cd /var/www/ezspell && git pull origin main && npm ci && npm run build"`
+// turbo
+3. Bump patch version: `npm version patch --no-git-tag-version`
 
 // turbo
-6. Verify: `ssh geo@web-opt.com "curl -s -o /dev/null -w '%{http_code}' https://ezspell.com/"`
+4. Update lockfile after version bump: `npm install --package-lock-only`
+
+5. If there are uncommitted changes, stage all and commit with a descriptive message. If clean, skip to step 6.
+
+6. Push: `git push origin main`
+
+7. Read version from package.json and store in a variable, e.g. `$VERSION = node -e "console.log(require('./package.json').version)"`
+
+8. Rsync dist/ to server: `rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell/releases/$VERSION/`
+
+9. Switch release: `ssh deploy@web-opt.com "ezspell $VERSION"`
+
+// turbo
+10. Verify: `ssh geo@web-opt.com "curl -s -o /dev/null -w '%{http_code}' https://ezspell.com/"`
