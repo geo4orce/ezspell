@@ -3,7 +3,6 @@
 
     import map from 'js/map';
     import {store} from 'js/store';
-    import trim from 'lodash/trim';
     import {createEventDispatcher} from 'svelte';
 
     const dispatch = createEventDispatcher();
@@ -11,7 +10,7 @@
     let query = urlQuery || $store.query || '';
 
     // @TODO: unit tests
-    $: validQuery = trim(query)
+    $: validQuery = query.trim()
         .replace(/\s+/g, ' ') // remove redundant spaces
         .toUpperCase()
         .split(' '); // split into words

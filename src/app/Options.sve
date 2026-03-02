@@ -1,11 +1,9 @@
 <script>
     // chrome-extension://jkmabaaopamkmjbdgeibbpllhoenaaff/popup.html?options
 
-    import keys from 'lodash/keys';
     import {createEventDispatcher} from 'svelte';
     import {letters} from 'js/map';
     import {store} from 'js/store';
-    import trim from 'lodash/trim';
 
     const dispatch = createEventDispatcher();
 
@@ -41,7 +39,7 @@
         value={$store.title || 'NATO'}
     />
     <ol>
-        {#each keys(letters) as letter}
+        {#each Object.keys(letters) as letter}
             <li>
                 <div>
                     <span class="prefix">
@@ -51,7 +49,7 @@
                         name={letter}
                         on:blur={updateLetter}
                         on:change={updateLetter}
-                        value={trim($store[letter]) || letters[letter]}
+                        value={($store[letter] || '').trim() || letters[letter]}
                     />
                     {#if $store[letter] && $store[letter]?.[0]?.toUpperCase() != letter}
                         <span

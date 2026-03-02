@@ -1,7 +1,6 @@
 console.log('1.2 - reducers.js (app tabs) is here');
 
 import * as dom from 'js/app/dom';
-import filter from 'lodash/filter';
 import {getDebug} from 'js/inc/opt';
 import {
     PAGE_ACTION,
@@ -97,7 +96,7 @@ export const reducers = ({action, payload}, sender) => {
             }
             dom.show(dom.first('#anal_button'));
 
-            const cfa = filter([payload.prop1, payload.prop2, payload.prop3, payload.prop4]).join(' / ');
+            const cfa = [payload.prop1, payload.prop2, payload.prop3, payload.prop4].filter(Boolean).join(' / ');
 
             // payload
             setValue(dom.first('#anal_error'), payload.error);

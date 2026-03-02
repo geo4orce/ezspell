@@ -24,7 +24,7 @@ const path = require('path');
 // export
 module.exports = {
     mode,
-    devtool: 'inline-source-map',
+    devtool: mode === 'development' ? 'inline-source-map' : false,
     plugins: [
         new webpack.DefinePlugin({
             ENV: JSON.stringify(ENV),
