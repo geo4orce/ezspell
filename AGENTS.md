@@ -7,11 +7,9 @@
 - **Server Path**: `/var/www/ezspell.com`
 
 ## Deploy
-```bash
-npm run build
-rsync -azP --delete dist/ deploy@web-opt.com:/var/www/ezspell.com/releases/<version>/
-ssh deploy@web-opt.com "ezspell.com <version>"
-```
+Push to `main` triggers Bitbucket Pipelines: test → build → rsync dist/ → deploy-switch.
+Pipeline config: `bitbucket-pipelines.yml`
+Monitor: https://bitbucket.org/Geo4orce/ezspell/pipelines
 
 ## Local Dev
 ```bash
@@ -21,7 +19,7 @@ npm run dev
 ```
 
 ## Workflows
-- `/deploy` — full build, test, push, rsync, release switch
+- `/deploy` — local test, build, bump version, push (pipeline auto-deploys after push)
 - `/maintain` — monthly dependency update (npm update, audit, test, build)
 
 ## Notes
