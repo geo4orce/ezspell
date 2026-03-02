@@ -2,15 +2,7 @@
 const ENV = process.env;
 ENV.ROOT = __dirname;
 if (ENV.NODE_ENV !== 'production') {
-    let config;
-    if (ENV.NODE_ENV === 'stage') {
-        config = {
-            path: '.env.stage',
-        };
-    } else {
-        config = {};
-    }
-    require('dotenv').config(config);
+    require('dotenv').config();
 }
 const mode = (!ENV.NODE_ENV || ENV.NODE_ENV === 'production') ? 'production' : 'development';
 console.log(`webpack env is: "${ENV.NODE_ENV}", so mode is set to "${mode}"`);

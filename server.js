@@ -2,8 +2,7 @@
 const ENV = process.env;
 ENV.ROOT = __dirname;
 if (ENV.NODE_ENV !== 'production') {
-    const dotenv_config = ENV.NODE_ENV === 'stage' ? {path: '.env.stage'} : {};
-    require('dotenv').config(dotenv_config);
+    require('dotenv').config();
 }
 // const PKG = require(ENV.ROOT + '/package.json');
 const PORT = ENV.PORT;
