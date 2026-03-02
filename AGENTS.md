@@ -20,6 +20,10 @@ npm run dev
 # http://localhost:3000/
 ```
 
+## Workflows
+- `/deploy` — full build, test, push, rsync, release switch
+- `/maintain` — monthly dependency update (npm update, audit, test, build)
+
 ## Notes
 - Production uses Nginx to serve static `dist/` folder (no Express/PM2)
 - Express server.js is for local development only
