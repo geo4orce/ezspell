@@ -1,15 +1,17 @@
 # EZSpell — AGENTS.md
 
-> Shared infrastructure details: see [web-opt.com AGENTS.md](https://bitbucket.org/Geo4orce/web-opt.com/src/master/AGENTS.md)
+> Shared infrastructure and migration details are maintained in the separate `infra` repository.
 
 - **Domain**: https://ezspell.com/
 - **Tech Stack**: Svelte + Webpack + jQuery + SCSS
 - **Server Path**: `/var/www/ezspell.com`
 
 ## Deploy
-Push to `main` triggers Bitbucket Pipelines: test → build → rsync dist/ → deploy-switch.
-Pipeline config: `bitbucket-pipelines.yml`
-Monitor: https://bitbucket.org/Geo4orce/ezspell/pipelines
+GitHub `geo4orce/ezspell` is the primary source repository and intended DigitalOcean App Platform deployment source.
+
+Bitbucket and `bitbucket-pipelines.yml` are retained as historical/reference deployment material until the App Platform migration is verified. Do not assume Bitbucket Pipeline pushes define the current deployment workflow.
+
+The hosting migration is lift-and-shift: preserve the existing static application's behavior and defer framework, dependency, and feature changes.
 
 ## Local Dev
 ```bash
@@ -19,7 +21,7 @@ npm run dev
 ```
 
 ## Workflows
-- `/deploy` — local test, build, bump version, push (pipeline auto-deploys after push)
+- `/deploy` — historical Bitbucket deployment workflow; verify before use
 - `/maintain` — monthly dependency update (npm update, audit, test, build)
 
 ## Notes
