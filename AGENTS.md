@@ -20,6 +20,16 @@ npm run dev
 # http://localhost:3000/
 ```
 
+For a clean, OS-agnostic production-build check:
+
+```bash
+docker compose up --build
+# http://localhost:4173/
+```
+
+`Dockerfile.local` is intentionally not named `Dockerfile`; DigitalOcean App
+Platform must continue to detect and use the Node buildpack for production.
+
 ## Workflows
 - `/deploy` — historical Bitbucket deployment workflow; verify before use
 - `/maintain` — monthly dependency update (npm update, audit, test, build)
@@ -28,3 +38,4 @@ npm run dev
 - Production uses Nginx to serve static `dist/` folder (no Express/PM2)
 - Express server.js is for local development only
 - npm scripts use bash syntax; npm is configured to use git-bash on Windows (`npm config set script-shell`)
+- Docker verification runs clean install, tests, and production build before serving static `dist/` output.

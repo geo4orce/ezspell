@@ -13,6 +13,25 @@ npm run dev
 
 Requires a `.env` file (see `.env.example`).
 
+## Reproducible Local Test
+
+Docker runs a clean Node 24 install, the Jest suite, the production Webpack build,
+and serves the resulting `dist/` directory with nginx:
+
+```bash
+docker compose up --build
+# http://localhost:4173/
+```
+
+Stop with `Ctrl+C`, then remove the local container and network:
+
+```bash
+docker compose down
+```
+
+The Docker workflow does not copy `.env`, host `node_modules`, or host `dist`
+into the build context.
+
 ## Source and Hosting
 
 - GitHub `geo4orce/ezspell` is the primary repository and deployment source.
