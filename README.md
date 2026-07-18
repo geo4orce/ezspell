@@ -37,3 +37,11 @@ into the build context.
 - GitHub `geo4orce/ezspell` is the primary repository and deployment source.
 - Bitbucket is retained as historical/reference source during the hosting migration.
 - Production currently serves the static build; migration work is lift-and-shift and should not change application behavior.
+
+# Todo
+
+bug:
+
+- Custom alphabet settings persist after reload.
+- Reverting a customized entry to its default does not persist.
+- Cause: delete($store[key]) does not notify the Svelte writable store/localStorage subscriber.
