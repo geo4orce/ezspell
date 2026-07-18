@@ -34,7 +34,7 @@ into the build context.
 
 ## Source and Hosting
 
-- GitHub `geo4orce/ezspell` is the primary repository and deployment source.
+- GitHub [geo4orce/ezspell](https://github.com/geo4orce/ezspell) is the primary repository and deployment source.
 - Bitbucket is retained as historical/reference source during the hosting migration.
 - Production currently serves the static build; migration work is lift-and-shift and should not change application behavior.
 
