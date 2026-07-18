@@ -5,7 +5,11 @@ if (ENV.NODE_ENV !== 'production') {
     require('dotenv').config();
 }
 const mode = (!ENV.NODE_ENV || ENV.NODE_ENV === 'production') ? 'production' : 'development';
-console.log(`webpack env is: "${ENV.NODE_ENV}", so mode is set to "${mode}"`);
+const deployEnv = ENV.DEPLOY_ENV || 'prod';
+if (!['dev', 'prod'].includes(deployEnv)) {
+    throw new Error(`Unsupported DEPLOY_ENV "${deployEnv}"`);
+}
+console.log(`webpack env is: "${ENV.NODE_ENV}", deploy env is: "${deployEnv}", mode is: "${mode}"`);
 const PKG = require(ENV.ROOT + '/package.json');
 
 // deps
@@ -24,6 +28,9 @@ module.exports = {
         }),
         new HtmlWebpackPlugin({
             template: './src/index.html',
+            templateParameters: {
+                deployEnv,
+            },
         }),
     ],
     output: {

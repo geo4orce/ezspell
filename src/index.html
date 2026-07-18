@@ -17,6 +17,9 @@
         content="width=device-width, initial-scale=1.0, user-scalable=0"
         name="viewport"
     >
+    <% if (deployEnv === 'dev') { %>
+    <meta content="noindex,nofollow,noarchive" name="robots">
+    <% } %>
     <title>
         NATO Phonetic Alphabet
     </title>

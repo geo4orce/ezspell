@@ -39,3 +39,10 @@ Platform must continue to detect and use the Node buildpack for production.
 - Express server.js is for local development only
 - npm scripts use bash syntax; npm is configured to use git-bash on Windows (`npm config set script-shell`)
 - Docker verification runs clean install, tests, and production build before serving static `dist/` output.
+
+## Deployment Environments
+
+- `main` deploys the production static app with `DEPLOY_ENV=prod`.
+- `dev` deploys the optional beta app with `DEPLOY_ENV=dev`.
+- `DEPLOY_ENV` is a non-secret build-time setting. It selects the generated robots policy and dev-only `noindex` metadata.
+- Promote a tested beta by merging `dev` into `main`.

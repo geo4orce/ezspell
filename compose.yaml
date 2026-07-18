@@ -3,5 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.local
+      args:
+        DEPLOY_ENV: ${DEPLOY_ENV:-prod}
     ports:
       - "4173:80"
