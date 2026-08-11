@@ -16,7 +16,7 @@
     "_server": "NODE_DEBUG=* node server.js",
     "_server_watch": "nodemon server.js",
     "_build": "webpack",
-    "build": "npm run _clean && NODE_ENV=production npm run _build && node scripts/copy-static.js",
+    "build": "npm run _clean && NODE_ENV=production npm run _build && node scripts/copy-static.js && node scripts/verify-build.js",
     "dev": "npm run _info && npm run _clean && npm run _dev_watch",
     "test": "jest",
     "test:watch": "jest --watch"
