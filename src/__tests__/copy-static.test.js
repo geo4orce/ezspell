@@ -20,7 +20,9 @@ describe('deployment static files', () => {
     ])('generates %s robots.txt', (deployEnv, expected) => {
         copyStatic({deployEnv, outputDir});
 
-        expect(fs.readFileSync(path.join(outputDir, 'robots.txt'), 'utf8')).toBe(expected);
+        const robots = fs.readFileSync(path.join(outputDir, 'robots.txt'), 'utf8').replaceAll('\r\n', '\n');
+
+        expect(robots).toBe(expected);
         expect(fs.existsSync(path.join(outputDir, 'robots.dev.txt'))).toBe(false);
         expect(fs.existsSync(path.join(outputDir, 'robots.prod.txt'))).toBe(false);
     });
