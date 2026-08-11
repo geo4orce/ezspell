@@ -19,6 +19,9 @@
     >
     <% if (deployEnv === 'dev') { %>
     <meta content="noindex,nofollow,noarchive" name="robots">
+    <% } else { %>
+    <meta content="index,follow" name="robots">
+    <link href="https://ezspell.com" rel="canonical">
     <% } %>
     <title>
         NATO Phonetic Alphabet
